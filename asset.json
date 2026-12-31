@@ -1,24 +1,62 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "ballpoint-pen",
   "title": "Ballpoint pen",
   "description": "One adjustable stick pen for Blender, with its cap on, off or on the other end.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/ballpoint-pen",
-  "tags": [
-    "college",
-    "modern",
-    "office",
-    "pen",
-    "school",
-    "stationery",
-    "writing"
-  ],
+  "tags": ["college", "modern", "office", "pen", "school", "stationery", "writing"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {"id": "pen", "name": "Pen", "offer": {"kind": "node_group", "name": "Ballpoint pen"}, "settings": {"Seed": 1}},
+    {
+      "id": "pen-open",
+      "name": "Pen open",
+      "offer": {"kind": "node_group", "name": "Ballpoint pen"},
+      "settings": {"Seed": 2, "Cap": "Posted"}
+    },
+    {
+      "id": "pen-without-cap",
+      "name": "Pen without cap",
+      "offer": {"kind": "node_group", "name": "Ballpoint pen"},
+      "settings": {"Seed": 3, "Cap": "Off"}
+    }
+  ],
+  "interface": {
+    "offers": [
+      {
+        "name": "Ballpoint pen",
+        "kind": "node_group",
+        "file": "Ballpoint pen.blend",
+        "settings": [
+          {
+            "name": "Cap",
+            "type": "choice",
+            "default": "On",
+            "choices": ["On", "Posted", "Off"],
+            "description": "Over the point, pushed on the other end, or missing"
+          },
+          {"name": "Length", "type": "number", "unit": "m", "default": 0.149, "min": 0.08, "max": 0.2},
+          {"name": "Width", "type": "number", "unit": "m", "default": 0.0083, "min": 0.005, "max": 0.016},
+          {"name": "Sides", "type": "integer", "default": 6, "min": 3, "max": 64, "description": "Of the barrel. Use 48 for a round one"},
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000},
+          {"name": "Edge wear", "type": "number", "unit": "factor", "default": 0.3, "min": 0.0, "max": 1.0},
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          }
+        ],
+        "slots": ["Barrel", "Colour", "Metal"],
+        "attributes": ["UVMap", "wear"]
+      },
+      {"name": "Ballpoint pen", "kind": "object", "file": "Ballpoint pen.blend"}
+    ]
   }
 }
